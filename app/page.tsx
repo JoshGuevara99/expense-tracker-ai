@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { useExpenses } from '@/lib/hooks';
 import SummaryCards from '@/components/SummaryCards';
 import ExpenseList from '@/components/ExpenseList';
-import { PlusCircle, Sparkles, Trash2 } from 'lucide-react';
+import ExportModal from '@/components/ExportModal';
+import { PlusCircle, Sparkles, Trash2, Upload } from 'lucide-react';
 import { useState } from 'react';
 
 export default function DashboardPage() {
   const { expenses, loading, remove, seedSampleData, clearAll } = useExpenses();
   const [seeded, setSeeded] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
 
   const handleSeed = () => {
     seedSampleData();
@@ -26,6 +28,9 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      {exportOpen && (
+        <ExportModal expenses={expenses} onClose={() => setExportOpen(false)} />
+      )}
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -39,14 +44,25 @@ export default function DashboardPage() {
             })}
           </p>
         </div>
-        <Link
-          href="/add"
-          className="flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors shrink-0"
-        >
-          <PlusCircle size={16} />
-          <span className="hidden sm:inline">Add Expense</span>
-          <span className="sm:hidden">Add</span>
-        </Link>
+        <div className="flex items-center gap-2 shrink-0">
+          {expenses.length > 0 && (
+            <button
+              onClick={() => setExportOpen(true)}
+              className="flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold rounded-xl shadow-sm border border-slate-200 transition-colors"
+            >
+              <Upload size={16} />
+              <span className="hidden sm:inline">Export</span>
+            </button>
+          )}
+          <Link
+            href="/add"
+            className="flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors"
+          >
+            <PlusCircle size={16} />
+            <span className="hidden sm:inline">Add Expense</span>
+            <span className="sm:hidden">Add</span>
+          </Link>
+        </div>
       </div>
 
       {/* Summary Cards */}
