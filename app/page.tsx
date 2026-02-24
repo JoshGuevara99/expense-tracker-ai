@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useExpenses } from '@/lib/hooks';
 import SummaryCards from '@/components/SummaryCards';
 import ExpenseList from '@/components/ExpenseList';
-import { PlusCircle, Sparkles, Trash2 } from 'lucide-react';
+import { PlusCircle, Sparkles, Trash2, Download } from 'lucide-react';
 import { useState } from 'react';
 
 export default function DashboardPage() {
@@ -14,6 +14,21 @@ export default function DashboardPage() {
   const handleSeed = () => {
     seedSampleData();
     setSeeded(true);
+  };
+
+  const handleExport = () => {
+    const header = 'Date,Category,Amount,Description';
+    const rows = expenses.map(e =>
+      `${e.date},${e.category},${e.amount.toFixed(2)},"${e.description.replace(/"/g, '""')}"`
+    );
+    const csv = [header, ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'expenses.csv';
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   if (loading) {
@@ -39,14 +54,25 @@ export default function DashboardPage() {
             })}
           </p>
         </div>
-        <Link
-          href="/add"
-          className="flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors shrink-0"
-        >
-          <PlusCircle size={16} />
-          <span className="hidden sm:inline">Add Expense</span>
-          <span className="sm:hidden">Add</span>
-        </Link>
+        <div className="flex items-center gap-2 shrink-0">
+          {expenses.length > 0 && (
+            <button
+              onClick={handleExport}
+              className="flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold rounded-xl shadow-sm border border-slate-200 transition-colors"
+            >
+              <Download size={16} />
+              <span className="hidden sm:inline">Export CSV</span>
+            </button>
+          )}
+          <Link
+            href="/add"
+            className="flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors"
+          >
+            <PlusCircle size={16} />
+            <span className="hidden sm:inline">Add Expense</span>
+            <span className="sm:hidden">Add</span>
+          </Link>
+        </div>
       </div>
 
       {/* Summary Cards */}
