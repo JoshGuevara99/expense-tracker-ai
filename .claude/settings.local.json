@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Bash(npx tsc --noEmit 2>&1)",
-      "Bash(npm run build 2>&1)"
+      "Bash(npm run build 2>&1)",
+      "Bash(git checkout -b feature-data-export-v1)",
+      "Bash(git checkout main && git checkout -b feature-data-export-v2)",
+      "Bash(git checkout main && git checkout -b feature-data-export-v3)",
+      "Bash(git add components/DataHubDrawer.tsx app/expenses/page.tsx && git commit -m \"$\\(cat <<'EOF'\nfeat: add Data Hub cloud export drawer \\(v3\\)\n\nImplements a full-featured right-side slide-in drawer on the Expenses page\nwith 5 tabs covering the entire data export and sharing lifecycle:\n\n- Templates: 5 purpose-built exports \\(Tax Report/CSV, Monthly Summary/CSV,\n  Category Analysis/CSV, Expense Audit/JSON, Annual Overview/PDF\\) with\n  1.4s loading states, Popular/New badges, and per-format color coding\n- Share: shareable link with copy-to-clipboard, deterministic 21×21 QR code\n  SVG \\(seeded LCG + finder patterns\\), and simulated email send flow\n- Connect: 5 cloud integration cards \\(Google Sheets, Dropbox, OneDrive,\n  Notion, Slack\\) with connect/sync/disconnect flows, status dots, and\n  last-synced timestamps — persisted to localStorage\n- Schedule: recurring export config \\(frequency, format, delivery, time\\)\n  with a live \"next run\" preview — persisted to localStorage\n- History: seeded mock entries + real session exports with re-download\n  buttons and formatDistanceToNow relative timestamps — persisted to\n  localStorage\n\nTechnical: createPortal to document.body, requestAnimationFrame slide-in\nanimation, h-[100dvh] for mobile, overscroll-contain, Escape key handler.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>\nEOF\n\\)\")"
     ]
   }
 }
